@@ -19,7 +19,7 @@ native/checks/x64.refused.
     render("rust", []) #=> ""
 """
 
-use("kyohi", %i[kinds ok refusal refusal_of refused value why])
+use("kyohi", %i[kinds ok refusal refusal_of refused value])
 
 use(
   "moji",
@@ -292,7 +292,7 @@ def record(path, measured, opts)
   rises = filter((f) -> retsu::first(f) != :blind, found)
   bad = receipt_refusal(receipt)
   if blinds != []
-    refused(refusal(:blind, join_lines(map(why, blinds))))
+    refused(refusal(:blind, join_lines(map(kyohi::why, blinds))))
   elsif bad != nil
     refused(bad)
   elsif rises != [] and receipt.nil?
@@ -301,7 +301,7 @@ def record(path, measured, opts)
         :unreceipted,
         join_lines(
           append(
-            map(why, rises),
+            map(kyohi::why, rises),
             [
               "a raised or new row needs a receipt, \"<kind>: <why>\" with a kind of #{join(receipt_kinds, ", ")}"
             ]

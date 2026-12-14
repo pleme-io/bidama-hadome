@@ -292,7 +292,7 @@ def record(path, measured, opts)
   rises = filter((f) -> retsu::first(f) != :blind, found)
   bad = receipt_refusal(receipt)
   if blinds != []
-    refused(refusal(:blind, join_lines(map(kyohi::why, blinds))))
+    refused(refusal(:blind, join_lines(map(retsu::second, blinds))))
   elsif bad != nil
     refused(bad)
   elsif rises != [] and receipt.nil?
@@ -301,7 +301,7 @@ def record(path, measured, opts)
         :unreceipted,
         join_lines(
           append(
-            map(kyohi::why, rises),
+            map(retsu::second, rises),
             [
               "a raised or new row needs a receipt, \"<kind>: <why>\" with a kind of #{join(receipt_kinds, ", ")}"
             ]
